@@ -229,9 +229,16 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .pubbar{position:absolute;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom));background:var(--bg);padding:16px 24px 0;z-index:4}
 .pub{width:100%;height:64px;border-radius:32px;background:var(--primary);color:var(--on-primary);font:700 14px var(--sans);letter-spacing:.1px;display:grid;place-items:center}
 
+.tlink{font:700 12px/16px var(--sans);color:var(--tertiary);text-decoration:underline;text-underline-offset:2px;padding:0;display:inline;text-align:left}
+/* configurações */
+.set{padding:0 16px 140px}.set .ttl{margin:8px 0 24px}.set h4{font:700 12px/16px var(--sans);color:var(--on-surface-variant);margin:24px 0 4px}
+.set .row2s{display:flex;align-items:center;justify-content:space-between;min-height:64px;border-bottom:1px solid var(--outline-variant);font:400 15px var(--sans);color:var(--on-surface);width:100%;text-align:left}
+.set .row2s:last-child{border-bottom:0}.set .row2s .v{font-size:13px;color:var(--on-surface-variant)}.set .row2s svg{width:20px;height:20px;fill:var(--on-surface)}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--outline-variant);position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.sw.on{background:var(--primary)}.sw.on::after{left:24px}
 /* perfil */
-.pcover{height:180px;background:linear-gradient(135deg,#e8c9d0,#b9d3c4 50%,#c8d8e8)}
-.pphoto{position:absolute;left:50%;top:128px;width:104px;height:104px;margin-left:-52px;border-radius:50%;border:4px solid var(--bg);background:#ffbaba;display:grid;place-items:center;font:700 44px var(--serif);color:var(--primary);z-index:2}
+.pcover{height:180px;background:var(--primary-container)}
+.pphoto{position:absolute;left:50%;top:128px;width:104px;height:104px;margin-left:-52px;border-radius:50%;border:4px solid var(--bg);background:var(--secondary-container);display:grid;place-items:center;font:700 44px var(--serif);color:var(--primary);z-index:2}
 .pbody{padding:64px 16px 0;display:flex;flex-direction:column;gap:36px}
 .numbers{display:flex;align-items:center;background:var(--container);border-radius:16px;padding:14px 0}
 .numbers div{flex:1;text-align:center;display:flex;flex-direction:column;gap:2px}
@@ -425,6 +432,7 @@ const state={
  mine:['sanderson','ufba','epoca'],cg:null,photoTarget:'draft'
 };
 const MODE=window.MODE||new URLSearchParams(location.search).get('modo')||'cheio';
+state.set={publico:true,curtidas:true,grupos:true};
 state.me={name:'Vitória Lima',user:'vitorialeu',photo:(window.MODE||new URLSearchParams(location.search).get('modo'))==='vazio'?null:'avatars/me.jpg'};
 state.ob={freq:'dia',quando:['noite'],meta:'20',lembrete:true,hora:'20:00',dias:[1,2,4,5],email:'',senha:'',aceite:false};
 if(MODE==='vazio'){
@@ -448,6 +456,7 @@ function moveTo(id,shelf){
 }
 const stars=n=>Array.from({length:5},(_,i)=>i<n?ic('star'):'').join('');
 function toast(msg){
+  if(msg!=='Leitura registrada')return;
   const s=document.querySelector('.snack');s.textContent=msg;s.classList.add('on');
   clearTimeout(toast.t);toast.t=setTimeout(()=>s.classList.remove('on'),2200);
 }
@@ -585,12 +594,12 @@ const screens={
   while(cells.length%7)cells.push('<div class="d"></div>');
   const weeks=[];for(let i=0;i<cells.length;i+=7)weeks.push(`<div class="wk">${cells.slice(i,i+7).join('')}</div>`);
   return `<div class="screen" style="padding-bottom:160px"><div class="pcover"${MODE!=='vazio'?` style="background:url(img/perfil-capa.jpg) center/cover"`:''}></div>
-   <div class="gtopbtns"><span style="flex:1"></span><button class="round-btn" data-toast="Editar perfil fica para a versão final">${ic('edit')}</button><button class="round-btn" data-toast="Configurações ficam para a versão final">${ic('settings')}</button></div>
+   <div class="gtopbtns"><span style="flex:1"></span><button class="round-btn">${ic('edit')}</button><button class="round-btn" data-go="settings:x">${ic('settings')}</button></div>
    <div class="pphoto" ${state.me.photo?`style="background:url(${state.me.photo}) center/cover;font-size:0"`:''}>${esc(state.me.name[0])}</div>
    <div class="pbody">
     <div style="text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center"><div class="h-small">${esc(state.me.name)}</div><div class="body-m muted">@${esc(state.me.user)}</div>${MODE==='vazio'?'':'<p class="body-m" style="max-width:322px">Leio no ônibus, choro em epílogo e anoto frase bonita em tudo.</p>'}</div>
     <div class="numbers"><div><b class="h-small" style="font-size:22px;line-height:28px">${vz?state.shelves.lido.length:86}</b><span class="body-s">livros</span></div><hr><div><b class="h-small" style="font-size:22px;line-height:28px">${vz?0:48}</b><span class="body-s">seguidores</span></div><hr><div><b class="h-small" style="font-size:22px;line-height:28px">${vz?0:52}</b><span class="body-s">seguindo</span></div></div>
-    ${vz?'':`<div style="display:flex;flex-direction:column;gap:12px"><span class="t-medium">Favoritos</span><div class="favs">${['hipotese','hobbit','duna','heroi'].map(id=>`<button data-go="book:${id}" style="flex:1;display:flex">${cover(id)}</button>`).join('')}</div></div>
+    ${vz?`<div style="display:flex;flex-direction:column;gap:12px"><span class="t-medium">Favoritos</span><div class="ghosts" style="padding:0">${'<div class="ghost"></div>'.repeat(4)}</div><span class="body-s">Os livros que você mais ama aparecem aqui.</span></div>\n    <div style="display:flex;flex-direction:column;gap:10px"><b class="label-l">Meta de 2026 · ${state.ob.meta} livros</b><div class="progress"><i style="width:0%"></i></div><span class="body-s">0 de ${state.ob.meta} livros lidos</span></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><span class="t-medium">Favoritos</span><div class="favs">${['hipotese','hobbit','duna','heroi'].map(id=>`<button data-go="book:${id}" style="flex:1;display:flex">${cover(id)}</button>`).join('')}</div></div>
     <div style="display:flex;flex-direction:column;gap:10px"><b class="label-l">Meta de 2026 · 24 livros</b><div class="progress"><i style="width:80%"></i></div><span class="body-s">19 de 24 livros lidos</span></div>`}
     <div style="display:flex;flex-direction:column;gap:12px"><span class="t-medium">Registros</span><div class="cal">
       <div class="mes"><span style="width:48px;text-align:center">${ic('chevback')}</span><span class="body-m">novembro 2026</span><span style="width:48px;display:grid;place-items:center">${ic('chev')}</span></div>
@@ -642,14 +651,14 @@ const screens={
   return `<div class="screen nonav" style="background:var(--bg);overflow:hidden"><div class="hero"><img src="img/boas-vindas.jpg" alt="" onerror="this.remove()"><div class="in">
    <div class="brand"><span style="font:700 36px/44px var(--serif);text-align:center">Entrelinhas</span><span class="body-l" style="text-align:center">Registre, compartilhe, leia junto.</span></div>
    <button class="hbtn p" data-go="login">Entrar</button><button class="hbtn o" data-go="signup">Criar conta</button></div></div>
-   <div class="social"><span class="body-s">Ou continue com</span><div class="row2"><button class="c" data-toast="Login social não faz parte do protótipo">${ic('apple',22)}</button><button class="c" data-toast="Login social não faz parte do protótipo"><b style="color:#4285f4">G</b></button></div></div></div>`;
+   <div class="social"><span class="body-s">Ou continue com</span><div class="row2"><button class="c">${ic('apple',22)}</button><button class="c"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 000 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></button></div></div></div>`;
  },
  login(){
   return `<div class="screen nonav" style="background:var(--primary)"><div class="obwrap"><div class="obcard"><button class="obback" data-back>${ic('chevback')}</button>
    <div><div class="h-small">Que bom te ver de novo</div><p class="body-m muted" style="margin-top:2px">Preencha suas informações para acessar sua conta.</p></div>
    <div style="display:flex;flex-direction:column;gap:12px"><div class="field"><span class="label-l">E-mail</span><input class="tf" placeholder="nome@email.com" inputmode="email" autocomplete="off"></div><div class="field"><span class="label-l">Senha</span><input class="tf" type="password" placeholder="Sua senha"></div>
     <button class="label-l" style="color:var(--tertiary);width:fit-content" data-toast="Recuperar senha não faz parte do protótipo">Esqueci minha senha</button></div>
-   <div class="obfoot"><button class="obtn" data-obfinish>Entrar</button><div class="body-m"><span class="muted">Ainda não tem conta? </span><button class="label-l" style="color:var(--tertiary)" data-go="signup">Criar conta</button></div></div></div></div></div>`;
+   <div class="obfoot"><button class="obtn" data-enter>Entrar</button><div class="body-m"><span class="muted">Ainda não tem conta? </span><button class="label-l" style="color:var(--tertiary)" data-go="signup">Criar conta</button></div></div></div></div></div>`;
  },
  signup(){
   const o=state.ob;
@@ -659,7 +668,7 @@ const screens={
     <div class="field"><span class="label-l">Nome</span><input class="tf" id="obnome" placeholder="Como você quer ser chamada" value="${state.me.touched?esc(state.me.name):''}" autocomplete="off"></div>
     <div class="field"><span class="label-l">E-mail</span><input class="tf" id="obemail" placeholder="nome@email.com" inputmode="email" value="${esc(o.email)}"></div>
     <div class="field"><span class="label-l">Senha</span><input class="tf" id="obsenha" type="password" placeholder="Mínimo de 8 caracteres" value="${esc(o.senha)}"></div>
-    <button class="line" style="height:auto;gap:12px;justify-content:flex-start;padding-top:4px" data-ob="aceite:${o.aceite?0:1}"><span style="color:${o.aceite?'var(--primary)':'var(--outline)'};display:grid;place-items:center;width:40px;height:40px">${ic(o.aceite?'cbOn':'cbOff')}</span><span class="body-s" style="text-align:left">Li e concordo com os termos de uso e a política de privacidade.</span></button></div>
+    <div class="line" style="height:auto;gap:12px;justify-content:flex-start;padding-top:4px"><button data-ob="aceite:${o.aceite?0:1}" style="color:${o.aceite?'var(--primary)':'var(--outline)'};display:grid;place-items:center;width:40px;height:40px;flex:none">${ic(o.aceite?'cbOn':'cbOff')}</button><span class="body-s" style="text-align:left">Li e concordo com os <button class="tlink">termos de uso</button> e a <button class="tlink">política de privacidade</button>.</span></div></div>
    <div class="obfoot"><button class="obtn" data-obcreate>Criar conta</button><div class="body-m"><span class="muted">Já tem conta? </span><button class="label-l" style="color:var(--tertiary)" data-go="login">Entrar</button></div></div></div></div></div>`;
  },
  ob({k}){
@@ -709,6 +718,18 @@ const screens={
   return `<div class="screen nonav" style="background:var(--primary)"><div class="obwrap"><div class="obcard"><button class="obback" data-back>${ic('chevback')}</button>
    <div style="display:flex;flex-direction:column;gap:2px">${prog}<div class="h-small" style="margin-top:${prog?8:0}px">${head}</div></div>${body}
    <div class="obfoot"><button class="obtn" data-obnext>${btn}</button></div></div></div></div>`;
+ },
+settings(){
+  const vz=MODE==='vazio',S=state.set;
+  const row=(t,v)=>`<div class="row2s"><span>${t}</span>${v!==undefined?`<span class="v">${v}</span>`:ic('chev')}</div>`;
+  const sw=(t,k)=>`<button class="row2s" data-toggle="${k}"><span>${t}</span><i class="sw ${S[k]?'on':''}"></i></button>`;
+  return `<div class="screen"><div class="back-row"><button class="round-btn" style="background:none;box-shadow:none" data-back>${ic('back')}</button></div>
+   <div class="set"><div class="h-small ttl">Configurações</div>
+   <h4>Conta</h4>${row('Editar perfil')}${row('E-mail e senha')}${sw('Perfil público','publico')}
+   <h4>Leitura</h4>${row('Meta do ano',(vz?state.ob.meta:24)+' livros')}${row('Lembrete de leitura',vz?(state.ob.lembrete?state.ob.hora:'Desligado'):'20:00')}
+   <h4>Notificações</h4>${sw('Curtidas e comentários','curtidas')}${sw('Atividade dos grupos','grupos')}
+   <h4>Sobre</h4>${row('Ajuda')}${row('Termos e privacidade')}
+   <button class="row2s" style="margin-top:16px;color:#b3261e;border:0" data-logout>Sair da conta</button></div></div>`;
  },
  soon({name}){return `<div class="screen"><div class="placeholder"><div class="h-small" style="color:var(--primary)">${name}</div><p class="body-m" style="margin-top:8px">Esta tela entra na próxima etapa do protótipo.</p></div></div>`}
 };
@@ -761,7 +782,7 @@ function render(anim,keep){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===state.tab));
   const bare=BARE.includes(name);
   document.querySelector('.nav').classList.toggle('hide',bare);
-  document.querySelector('.fab').classList.toggle('hide',bare||(name==='soon'));
+  document.querySelector('.fab').classList.toggle('hide',bare||(name==='soon'||name==='settings'));
   if(name==='search')renderSearch();
   if(name==='chat'){const l=document.getElementById('chatlog');l.scrollTop=l.scrollHeight}
 }
@@ -817,7 +838,7 @@ function publish(){
 /* ===== eventos ===== */
 app.addEventListener('click',e=>{
   if(e.target.classList.contains('scrim'))return closeSheet();
-  const t=e.target.closest('[data-go],[data-back],[data-tab],[data-sheet],[data-shelf],[data-toast],[data-more],[data-checkin],[data-pick],[data-other],[data-like],[data-gtab],[data-chip],[data-clear],[data-photo],[data-rmphoto],[data-spoiler],[data-unit],[data-dest],[data-publish],[data-send],[data-newgroup],[data-cg],[data-cgnext],[data-cgback],[data-cgphoto],[data-cgclose],[data-cggo],[data-copy],[data-invite],[data-ob],[data-obtoggle],[data-obnext],[data-obcreate],[data-obfinish],[data-obphoto]');
+  const t=e.target.closest('[data-go],[data-back],[data-tab],[data-sheet],[data-shelf],[data-toast],[data-more],[data-checkin],[data-pick],[data-other],[data-like],[data-gtab],[data-chip],[data-clear],[data-photo],[data-rmphoto],[data-spoiler],[data-unit],[data-dest],[data-publish],[data-send],[data-newgroup],[data-cg],[data-cgnext],[data-cgback],[data-cgphoto],[data-cgclose],[data-cggo],[data-copy],[data-invite],[data-ob],[data-obtoggle],[data-obnext],[data-obcreate],[data-obfinish],[data-obphoto],[data-enter],[data-toggle]');
   if(!t)return;
   const D=t.dataset;
   if(D.rmphoto!==undefined){state.draft.photo=null;return render(false,true)}
@@ -880,6 +901,9 @@ app.addEventListener('click',e=>{
       if(nm.trim())state.me.name=nm.trim();if(us.trim())state.me.user=us.trim();return finishOnboarding()}
     go('ob',{k:OBSEQ[i+1]})}
   else if(D.obfinish!==undefined)finishOnboarding();
+  else if(D.enter!==undefined){location.href=window.MODE?document.baseURI:location.pathname}
+  else if(D.toggle){state.set[D.toggle]=!state.set[D.toggle];render(false,true)}
+  else if(D.logout!==undefined){if(MODE==='vazio'){state.stack=[['welcome']];render(false)}}
   else if(D.obphoto!==undefined){state.photoTarget='me';document.getElementById('photo').click()}
   else if(D.publish!==undefined)publish();
   else if(D.send){
