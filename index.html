@@ -48,7 +48,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .muted{color:var(--on-surface-variant)}
 
 .app-bar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:40px;margin-bottom:24px}
-.avatar{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;background:#ffbaba;display:grid;place-items:center;font:700 16px var(--sans);color:var(--primary);flex:none}
+.avatar{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;background:#f7e1e6;display:grid;place-items:center;font:700 16px var(--sans);color:var(--primary);flex:none}
 .avatar.sm{width:28px;height:28px;font-size:12px}.avatar.md{width:32px;height:32px;font-size:13px}
 
 /* estantes / livros */
@@ -366,9 +366,11 @@ const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;hei
 
 /* ========= dados fictícios ========= */
 const mk=(t,a,c,pages,year,pub,rate,n,extra)=>Object.assign({t,a,c,pages,year,pub,rate,n},extra||{});
+const MIST_SYN='Certa vez, um herói surgiu para salvar o mundo. Ele fracassou. Desde então, o mundo tem sido um deserto de cinzas e névoa, governado pelo imortal conhecido como Senhor Soberano.<br><br>A esperança, porém, persiste. Uma nova revolta está se formando por meio de um grande golpe, um brilhante gênio do crime e a coragem de uma heroína improvável: uma jovem das ruas que precisa aprender a dominar o poder de uma Nascida da Bruma.<br><br>Com mais de 10 milhões de exemplares vendidos em todo o mundo, a série Mistborn redefine o termo épico na literatura fantástica, combinando aventura eletrizante, intrigas, coragem, heróis e anti-heróis, para provar que Brandon Sanderson é um dos maiores autores de fantasia de todos os tempos.';
+const PLACEHOLDER_SYN='Aqui ficará a sinopse do livro. Este é um texto de exemplo para o protótipo, escrito só para preencher o espaço e mostrar como a descrição aparece na página. Ele conta, de forma resumida, sobre o que é a história, quem são os personagens principais e o que os espera ao longo da leitura, sem entregar nenhuma surpresa. Mais adiante, a sinopse de verdade vai ocupar este lugar, com o texto da editora ou da própria comunidade de leitores.';
 const CAS_SYN='Publicado pela primeira vez em 1900, Dom Casmurro é o romance mais famoso e polêmico de Machado de Assis. Ambientado no Rio de Janeiro do século XIX, é narrado por seu protagonista: Dom Casmurro, um velho solitário e frustrado que, em virtude de sua “simpatia”, recebe esse apelido de um conhecido. O personagem busca, por meio da narrativa, rememorar e compreender fatos do seu passado, principalmente os que envolvem uma mulher: Capitu, a personagem mais intrigante e misteriosa da literatura brasileira. A polêmica toda se centraliza em uma dúvida: Capitu é ou não é culpada de adultério?';
 const BOOKS={
- mistborn:mk('Mistborn: O Império Final','Brandon Sanderson','#5b2a2a',716,2010,'Leya',4.6,'21.380'),
+ mistborn:mk('Mistborn: O Império Final','Brandon Sanderson','#5b2a2a',716,2025,'Trama',4.7,'6.312',{syn:MIST_SYN,isbnl:'ISBN-10: B0DM131PDH',rc:'845',friends:['Maria Clara','Maria Fernanda']}),
  hora:mk('A Hora da Estrela','Clarice Lispector','#c9a227',88,1977,'Rocco',4.2,'18.902'),
  poco:mk('O Poço da Ascensão','Brandon Sanderson','#a8652a',592,2010,'Leya',4.5,'9.114'),
  heroi:mk('O Herói das Eras','Brandon Sanderson','#6a3b2a',576,2011,'Leya',4.7,'8.620'),
@@ -396,6 +398,9 @@ const BOOKS={
 const REVIEWS={casmurro:[
   {u:'Bruna',n:5,d:'12/nov',tx:'Li na escola e odiei, reli agora e entendi tudo. A dúvida sobre Capitu é o que faz o livro ser genial.'},
   {u:'Maria Luiza',n:4,d:'3/nov',tx:'Bentinho é o narrador menos confiável que já li. Fiquei sublinhando as contradições dele o livro inteiro.'}]};
+REVIEWS.mistborn=[
+  {u:'Maria Fernanda',n:5,d:'18/nov',tx:'O sistema de magia é o melhor que já vi. O final me deixou sem chão, já comecei o segundo.'},
+  {u:'Ana Maria',n:4,d:'9/nov',tx:'Demora um pouco para engrenar, mas depois da metade não consegui largar.',photo:'img/ci4.jpg'}];
 const REC=['senhora','bras','quincas','cortico'];
 const MOST_READ=['poco','hipotese','babel','hobbit','duna','vento','guerra','heroi','fogo','temor'];
 const READERS=['Ana Maria','Bruna','Maria Clara','Maria Fernanda','Maria Luiza'];
@@ -466,7 +471,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const initial=n=>esc((n||'V')[0]);
 const HERO={"babel": "#ced0d5", "bras": "#f2b5c0", "casm2": "#fba185", "casm3": "#f2b59c", "casm4": "#87d3ea", "casmurro": "#b6ccc0", "cortico": "#9dcae3", "duna": "#e3ccaf", "festim": "#e3b89d", "filhos": "#e39db9", "fogo": "#e3b79d", "furia": "#a1e3d0", "guerra": "#b4d3e3", "heroi": "#e3b69d", "hipotese": "#9dd5e3", "hobbit": "#afe39d", "hora": "#e3c69d", "messias": "#a4d3f0", "mistborn": "#dd9785", "poco": "#e3b49d", "quincas": "#e3d2e3", "senhora": "#fc9e86", "temor": "#a2e3b9", "vento": "#fde5a3"};
 const AVP={'Maria Clara':'avatars/a1.jpg','Maria Fernanda':'avatars/a2.jpg'};
-const AV={'Maria Clara':'#ffd9b8','Maria Fernanda':'#f7b6c0','Ana Maria':'#d9c7a0','Bruna':'#e3ede6','Maria Luiza':'#c9d7e8','Você':'#ffbaba'};
+const AV={'Maria Clara':'#ffd9b8','Maria Fernanda':'#f7b6c0','Ana Maria':'#d9c7a0','Bruna':'#e3ede6','Maria Luiza':'#c9d7e8','Você':'#f7e1e6'};
 const avatar=(n,c='')=>n==='Você'&&state.me.photo?`<div class="avatar ${c}" style="background:url(${state.me.photo}) center/cover"></div>`:`<div class="avatar ${c}" style="background:${AV[n]||'#e3ede6'}">${initial(n==='Você'?state.me.name:n)}${AVP[n]?`<img src="${AVP[n]}" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%">`:''}</div>`;
 function gimg(id,size){
   const g=GROUPS[id];
@@ -520,10 +525,11 @@ const screens={
     <div class="stars" style="font-size:14px;gap:4px"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--tertiary)"><path d="${I.star}"/></svg><b class="label-l" style="color:var(--on-surface)">${fmt(b.rate)}</b><span class="body-s">· ${b.n} avaliações</span></div></div></div>
    ${btn}
    <div class="facts"><div><span class="body-s">Editora</span><b class="label-l">${b.pub}</b></div><hr><div><span class="body-s">Ano</span><b class="label-l">${b.year}</b></div><hr><div><span class="body-s">Páginas</span><b class="label-l">${b.pages}</b></div></div>
-   <div style="display:flex;flex-direction:column;gap:12px"><span class="overline">Sinopse</span><p class="body-m muted" style="display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden" id="syn">${b.syn||'Sinopse de exemplo para o protótipo.'}</p><button class="label-l" style="width:fit-content" data-more>Ler mais</button></div>
-   ${id.startsWith('casm')?`<div class="friends"><div class="stack">${['Bruna','Maria Luiza','Ana Maria'].map(n=>avatar(n,'sm')).join('')}</div><span class="body-s">3 amigos têm na estante</span></div>`:''}
-   ${rev.length?`<div style="display:flex;flex-direction:column;gap:16px"><div class="shelf-title" style="padding:0;margin:0"><span class="overline">Resenhas · 4.127</span>${ic('chev')}</div>
-     ${rev.map((r,i)=>`${i?'<div class="divider"></div>':''}<div class="review"><div class="who">${avatar(r.u,'md')}<div><div class="label-l">${r.u}</div><div class="stars">${stars(r.n)}<span class="body-s">· ${r.d}</span></div></div></div><p class="body-m">${r.tx}</p></div>`).join('')}</div>`:''}
+   ${b.isbnl?`<span class="body-s muted" style="text-align:center">${b.isbnl}</span>`:''}
+   <div style="display:flex;flex-direction:column;gap:12px"><span class="overline">Sinopse</span><p class="body-m muted" style="display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden" id="syn">${b.syn||PLACEHOLDER_SYN}</p><button class="label-l" style="width:fit-content" data-more>Ler mais</button></div>
+   ${id.startsWith('casm')?`<div class="friends"><div class="stack">${['Bruna','Maria Luiza','Ana Maria'].map(n=>avatar(n,'sm')).join('')}</div><span class="body-s">3 amigos têm na estante</span></div>`:b.friends?`<div class="friends"><div class="stack">${b.friends.map(n=>avatar(n,'sm')).join('')}</div><span class="body-s">${b.friends.length} amigos têm na estante</span></div>`:''}
+   ${rev.length?`<div style="display:flex;flex-direction:column;gap:16px"><div class="shelf-title" style="padding:0;margin:0"><span class="overline">Resenhas · ${b.rc||'4.127'}</span>${ic('chev')}</div>
+     ${rev.map((r,i)=>`${i?'<div class="divider"></div>':''}<div class="review"><div class="who">${avatar(r.u,'md')}<div><div class="label-l">${r.u}</div><div class="stars">${stars(r.n)}<span class="body-s">· ${r.d}</span></div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><p class="body-m" style="flex:1">${r.tx}</p>${r.photo?`<img src="${r.photo}" alt="" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none">`:''}</div></div>`).join('')}</div>`:''}
    <div style="display:flex;flex-direction:column;gap:16px"><span class="overline">Recomendados</span><div class="row" style="padding:0">${REC.map(r=>`<button class="book" data-go="book:${r}">${cover(r)}<div class="meta"><b>${BOOKS[r].t}</b><span>${BOOKS[r].a}</span></div></button>`).join('')}</div></div>
   </div></div>`;
  },
@@ -713,7 +719,7 @@ const screens={
     head='Monte seu perfil';
     btn='Criar perfil';
     body=`<p class="body-m muted" style="margin-top:-24px">É assim que outros leitores vão te encontrar.</p>
-     <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><button data-obphoto style="width:96px;height:96px;border-radius:48px;background:#ffbaba ${state.me.photo?`url(${state.me.photo}) center/cover`:''};display:grid;place-items:center;color:var(--primary)">${state.me.photo?'':ic('photo')}</button><button class="label-l" style="color:var(--tertiary)" data-obphoto>Adicionar foto</button></div>
+     <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><button data-obphoto style="width:96px;height:96px;border-radius:48px;background:#f7e1e6 ${state.me.photo?`url(${state.me.photo}) center/cover`:''};display:grid;place-items:center;color:var(--primary)">${state.me.photo?'':ic('photo')}</button><button class="label-l" style="color:var(--tertiary)" data-obphoto>Adicionar foto</button></div>
      <div style="display:flex;flex-direction:column;gap:12px"><div class="field"><span class="label-l">Nome de exibição</span><input class="tf" id="obnome" value="${esc(state.me.name)}" autocomplete="off"></div>
      <div class="field"><span class="label-l">Nome de usuário</span><input class="tf" id="obuser" value="@${esc(state.me.user)}" autocomplete="off" autocapitalize="off"></div></div>`;
   }
