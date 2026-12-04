@@ -203,7 +203,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .send{width:48px;height:48px;border-radius:24px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
 
 /* check-in */
-.ci{padding:calc(env(safe-area-inset-top) + 16px) 24px 140px;display:flex;flex-direction:column;gap:24px}
+.ci{padding:calc(env(safe-area-inset-top) + 16px) 24px 24px;display:flex;flex-direction:column;gap:24px}
 .ci .top{display:flex;gap:16px;align-items:center}
 .photo-field{height:240px;border:1.5px dashed var(--outline);border-radius:16px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;position:relative;overflow:hidden;width:100%}
 .photo-field img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -226,7 +226,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .dest{display:flex;flex-wrap:wrap;gap:8px}
 .dest .chip{border-color:var(--outline);border-radius:16px;padding:0 16px}
 .dest .chip.on{background:var(--secondary-container);border-color:transparent;padding-left:8px}
-.pubbar{position:absolute;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom));background:var(--bg);padding:16px 24px 0;z-index:4}
+.pubbar{position:sticky;left:0;right:0;bottom:0;background:var(--bg);padding:16px 24px calc(24px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -8px 12px var(--bg)}
 .pub{width:100%;height:64px;border-radius:32px;background:var(--primary);color:var(--on-primary);font:700 14px var(--sans);letter-spacing:.1px;display:grid;place-items:center}
 
 .tlink{font:700 12px/16px var(--sans);color:var(--tertiary);text-decoration:underline;text-underline-offset:2px;padding:0;display:inline;text-align:left}
@@ -256,7 +256,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stats div{background:var(--container);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 /* criar grupo */
-.cg{padding:calc(env(safe-area-inset-top) + 8px) 24px 140px;display:flex;flex-direction:column;gap:24px}
+.cg{padding:calc(env(safe-area-inset-top) + 8px) 24px 24px;display:flex;flex-direction:column;gap:24px}
 .cg .x{width:48px;height:48px;margin-left:-12px;display:grid;place-items:center}
 .cg .tf{background:var(--container-high);border-radius:28px;padding:16px 20px;font:400 16px/24px var(--sans);letter-spacing:.5px}
 .cg textarea.tf{border-radius:16px;height:80px;resize:none;display:block}
@@ -419,7 +419,7 @@ const state={
  ratings:{duna:5,vento:4.5,guerra:4,furia:5,festim:3.5},
  posts:[
   {id:'p1',u:'Maria Clara',txt:'leu 40 páginas de',bk:'Elantris',g:'sanderson',time:'2h',photo:'img/ci1.jpg',body:'Raoden merece o mundo, só isso.',likes:5,com:2},
-  {id:'p2',u:'Ana Maria',txt:'leu 12% de',bk:'Torto Arado',g:'ufba',time:'5h',body:'',likes:3,com:1},
+  {id:'p2',u:'Ana Maria',txt:'leu 12% de',bk:'Torto Arado',g:'ufba',time:'5h',photo:'img/ci4.jpg',body:'Já devorei um terço do livro.',likes:3,com:1},
   {id:'p3',u:'Maria Fernanda',txt:'leu 80 páginas de',bk:'O Caminho dos Reis',g:'sanderson',time:'ontem',photo:'img/ci2.jpg',body:'80 páginas e o Kaladin já me fez chorar duas vezes.',likes:9,com:3},
   {id:'p4',u:'Maria Fernanda',txt:'leu 63 páginas de',bk:'Orgulho e Preconceito',g:'epoca',time:'ontem',photo:'img/ci3.jpg',body:'Sr. Darcy, por que você é assim?',likes:8,com:4}
  ],
@@ -590,7 +590,7 @@ const screens={
   const G=['#d9b8c4','#9fb8a6','#e0c9a0','#b8c4d9','#c9a8a8','#a8c4bf','#d4b896'];
   const vz=MODE==='vazio';
   const photos=vz?[]:[2,3,5,8,9,10,12,15,16,17,19,20,21,23];
-  const cells=[];for(let d=1;d<=30;d++)cells.push(photos.includes(d)?`<div class="d"><i class="${d===23?'today':''}" style="--g:linear-gradient(135deg,${G[d%7]},${G[(d+3)%7]})"></i></div>`:`<div class="d">${d}</div>`);
+  const cells=[];for(let d=1;d<=30;d++)cells.push(photos.includes(d)?`<div class="d"><i class="${d===23?'today':''}" style="--g:linear-gradient(135deg,${G[d%7]},${G[(d+3)%7]});background-image:url(img/cal/${(d*7)%10+1}.jpg);background-size:cover;background-position:center"></i></div>`:`<div class="d">${d}</div>`);
   while(cells.length%7)cells.push('<div class="d"></div>');
   const weeks=[];for(let i=0;i<cells.length;i+=7)weeks.push(`<div class="wk">${cells.slice(i,i+7).join('')}</div>`);
   return `<div class="screen" style="padding-bottom:160px"><div class="pcover"${MODE!=='vazio'?` style="background:url(img/perfil-capa.jpg) center/cover"`:''}></div>
